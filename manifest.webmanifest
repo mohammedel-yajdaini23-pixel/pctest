@@ -1,0 +1,9 @@
+{
+  "name": "PC Test (PCTest) — 52 Free Browser Tools",
+  "short_name": "PC Test",
+  "description": "52 free, private client-side browser tools for PDF compression, text extraction, page numbering, editing, audio, images, CV, invoices and math.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060711",
+  "theme_color": "#060711"
+}

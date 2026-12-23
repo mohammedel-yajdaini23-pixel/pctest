@@ -1,0 +1,571 @@
+/* ==========================================================================
+   PC Test (PCTest) — Cosmos Flagship Theme & Modern UI Layer
+   ========================================================================== */
+:root[data-theme="cosmos"]{
+  --bg:#060711;--bg-grid:rgba(167,139,250,.045);--elev:#0c0d18;--solid:#101220;--solid2:#17192c;
+  --surf:rgba(18,20,38,.74);--surf2:rgba(183,154,255,.09);
+  --ink:#f6f6ff;--ink2:#d4d6eb;--mut:#9fa3c2;--mut2:#686c8a;
+  --bd:rgba(255,255,255,.095);--bd2:rgba(255,255,255,.17);--bd-hi:rgba(183,154,255,.54);
+  --btn:#f6f6ff;--btn-ink:#070812;--glow:rgba(150,114,255,.3);
+  --hi:inset 0 1px 0 rgba(255,255,255,.08);
+  --ok:#61e2b4;--ok-bg:rgba(97,226,180,.12);--warn:#c4a6ff;--err:#ff8fa3;
+  --accent:#b79aff;--accent2:#f4a4de;--accent-ink:#0a0714;
+  --accent-soft:rgba(183,154,255,.14);--accent-bd:rgba(183,154,255,.46);
+  --bg-a:rgba(116,90,248,.16);--bg-b:rgba(244,164,222,.11);
+  --shadow:0 32px 90px rgba(2,3,14,.78);
+}
+:root[data-theme="cosmos"] .bg-beam{
+  background:
+    radial-gradient(680px 480px at 14% 12%,rgba(79,70,229,.18),transparent 64%),
+    radial-gradient(600px 440px at 86% 14%,rgba(192,132,252,.14),transparent 62%),
+    radial-gradient(740px 500px at 50% 94%,rgba(236,72,153,.09),transparent 64%);
+}
+:root[data-theme="cosmos"] .bg-grid{
+  background-image:radial-gradient(rgba(196,181,253,.11) 1px,transparent 1px);
+  opacity:.5;
+}
+:root[data-theme="cosmos"] .th-dot{
+  background:linear-gradient(135deg,#7c5cf6,#f4a4de);
+  box-shadow:0 0 10px rgba(183,154,255,.55);
+}
+/* Hide seasonal Noel overlays cleanly while on Cosmos theme */
+html[data-theme="cosmos"] .vxt,
+html[data-theme="cosmos"] #vxGarland,
+html[data-theme="cosmos"] .vxs,
+html[data-theme="cosmos"] #vxXbtn{display:none!important}
+
+/* Frosted cosmic header */
+:root[data-theme="cosmos"] header{
+  background:rgba(8,9,20,.78);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 44px rgba(2,3,14,.44);
+}
+:root[data-theme="cosmos"] .hd.vx-scrolled header{
+  background:rgba(8,9,20,.92);
+  border-color:rgba(183,154,255,.24);
+}
+:root[data-theme="cosmos"] .xgw{
+  background:linear-gradient(120deg,rgba(124,92,246,.85),rgba(192,132,252,.82))!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.32)!important;
+  animation:none;
+}
+
+/* Full-Bleed Animated Cosmic Hero */
+.hero.vx-cosmos-hero{
+  position:relative;
+  isolation:isolate;
+  text-align:left;
+  padding:clamp(44px,6vw,78px) 0 clamp(26px,3.2vw,42px)!important;
+  margin-bottom:6px;
+}
+.vx-cosmos-stage{
+  position:absolute;
+  top:-96px;
+  bottom:-10px;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  z-index:-1;
+  overflow:hidden;
+  background:#060711;
+  pointer-events:none;
+}
+@keyframes vxCosmosBreathe{
+  0%,100%{transform:scale(1.015) translate3d(0,0,0)}
+  50%{transform:scale(1.045) translate3d(-0.6%,0.5%,0)}
+}
+.vx-cosmos-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 46%;
+  filter:saturate(1.08) contrast(1.04);
+  will-change:transform;
+  animation:vxCosmosBreathe 24s ease-in-out infinite;
+}
+body.vx-cosmos-still .vx-cosmos-img{animation-play-state:paused}
+#vxCosmosStars{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+}
+.vx-cosmos-scrim{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(0deg,var(--bg) 0%,rgba(6,7,17,.58) 14%,transparent 40%),
+    linear-gradient(90deg,rgba(6,7,17,.88) 0%,rgba(6,7,17,.62) 34%,rgba(6,7,17,.14) 64%,rgba(6,7,17,.06) 100%),
+    linear-gradient(180deg,rgba(6,7,17,.64) 0%,transparent 22%);
+}
+:root[data-theme="light"] .vx-cosmos-scrim,
+:root[data-theme="porcelain"] .vx-cosmos-scrim,
+:root[data-theme="arctic"] .vx-cosmos-scrim{
+  background:
+    linear-gradient(0deg,var(--bg) 0%,rgba(245,245,247,.88) 20%,rgba(245,245,247,.3) 56%,transparent 100%),
+    linear-gradient(90deg,rgba(245,245,247,.94) 0%,rgba(245,245,247,.76) 40%,rgba(245,245,247,.25) 75%,rgba(245,245,247,.1) 100%);
+}
+.vx-hero-inner{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+}
+.vx-hero-copy{max-width:640px;width:100%}
+.vx-cosmos-kicker{
+  margin:0 0 18px!important;
+  display:inline-flex;
+  background:rgba(14,15,28,.66)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(12px);
+}
+:root[data-theme="cosmos"] .vx-cosmos-kicker .kicker-tag{
+  background:linear-gradient(120deg,#8863f6,#c084fc);
+  color:#fff;
+}
+.hero.vx-cosmos-hero h1{
+  font-size:clamp(34px,5.1vw,68px)!important;
+  line-height:1.05!important;
+  letter-spacing:-.045em!important;
+  margin:0 0 16px!important;
+  text-shadow:0 6px 28px rgba(4,4,16,.55);
+  color:#fafaff;
+}
+:root[data-theme="light"] .hero.vx-cosmos-hero h1,
+:root[data-theme="porcelain"] .hero.vx-cosmos-hero h1,
+:root[data-theme="arctic"] .hero.vx-cosmos-hero h1{
+  color:var(--ink);
+  text-shadow:none;
+}
+.hero.vx-cosmos-hero h1::after{display:none!important}
+.hero.vx-cosmos-hero h1 em{
+  font-style:normal;
+  color:transparent;
+  background:linear-gradient(104deg,#a291ff 4%,#d2a3ff 48%,#f4a4de 96%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.hero.vx-cosmos-hero p{
+  margin:0 0 24px!important;
+  max-width:560px;
+  font-size:clamp(15px,1.45vw,18px)!important;
+  line-height:1.58!important;
+  color:rgba(232,233,248,.9)!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.45);
+}
+:root[data-theme="light"] .hero.vx-cosmos-hero p,
+:root[data-theme="porcelain"] .hero.vx-cosmos-hero p,
+:root[data-theme="arctic"] .hero.vx-cosmos-hero p{
+  color:var(--ink2)!important;
+  text-shadow:none;
+}
+
+/* Instant Hero Search */
+.vx-hero-search-wrap{position:relative;width:min(100%,540px);margin:0 0 20px;z-index:20}
+.vx-hero-search{
+  display:flex;align-items:center;gap:11px;height:54px;padding:0 12px 0 16px;
+  background:rgba(16,17,32,.86);border:1px solid rgba(255,255,255,.26);border-radius:14px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 12px 34px rgba(2,3,15,.48),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:border-color .22s,box-shadow .22s,background .22s;
+}
+.vx-hero-search:focus-within{
+  border-color:#b79aff;background:rgba(18,19,38,.95);
+  box-shadow:0 0 0 4px rgba(170,130,255,.24),0 16px 40px rgba(2,3,15,.55);
+}
+.vx-hs-ic{color:#c1bdd9;flex:none}
+#vxHeroSearch{
+  flex:1;min-width:0;height:100%;border:0!important;background:transparent!important;
+  box-shadow:none!important;outline:0!important;padding:0!important;color:#f8f8ff!important;
+  font:500 15px var(--fb)!important;
+}
+#vxHeroSearch::placeholder{color:#a1a4c2;opacity:1}
+.vx-hs-kbd{
+  font:500 12.5px var(--fm);color:#d2d4e8;display:grid;place-items:center;
+  min-width:24px;height:25px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.22);border-radius:6px;flex:none;
+}
+.vx-hs-clr[hidden]{display:none!important}
+.vx-hs-clr{
+  width:28px;height:28px;border-radius:8px;border:0;background:rgba(255,255,255,.08);
+  color:#e4e4f7;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.vx-hs-clr:hover{background:rgba(255,255,255,.18)}
+.vx-hero-results[hidden]{display:none!important}
+.vx-hero-results{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:310px;overflow-y:auto;
+  padding:6px;border-radius:14px;background:rgba(13,14,27,.96);
+  border:1px solid rgba(183,154,255,.32);backdrop-filter:blur(20px);
+  box-shadow:0 24px 60px rgba(0,0,0,.62);display:flex;flex-direction:column;gap:2px;
+}
+.vx-hr-item{
+  width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;border:0;background:transparent;color:#f5f5ff;
+  font:500 14px var(--fb);cursor:pointer;transition:background .15s,color .15s;
+}
+.vx-hr-item:hover,.vx-hr-item.act{background:rgba(183,154,255,.18);color:#fff}
+.vx-hr-item small{font:500 11px var(--fm);color:#9fa3c2;flex:none}
+.vx-hr-empty{padding:12px;font-size:13px;color:#9fa3c2;text-align:center}
+
+/* CTAs & Trust pills */
+.hero.vx-cosmos-hero .hero-cta{justify-content:flex-start!important;margin-bottom:20px!important}
+:root[data-theme="cosmos"] .vx-cta-cosmos{
+  background:linear-gradient(120deg,#8b63f6,#a855f7 62%,#ec4899)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:0 12px 32px rgba(139,99,246,.38),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+.vx-cta-ghost{
+  background:rgba(16,17,32,.6)!important;border:1px solid rgba(255,255,255,.22)!important;
+  backdrop-filter:blur(12px);color:#f4f4ff!important;
+}
+.vx-cta-ghost:hover{background:rgba(255,255,255,.12)!important;border-color:rgba(183,154,255,.55)!important}
+.vx-cosmos-trust{justify-content:flex-start!important;margin:0 0 28px!important;color:rgba(218,220,242,.86)!important}
+:root[data-theme="cosmos"] .vx-cosmos-trust span::before{background:#61e2b4;box-shadow:0 0 0 3px rgba(97,226,180,.18)}
+
+/* Scene controls */
+.vx-cosmos-controls{display:flex;align-items:center;gap:8px;padding-bottom:30px;flex:none}
+.vx-cc-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(9,10,24,.62);color:#fff;display:grid;place-items:center;cursor:pointer;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:background .2s,border-color .2s,transform .18s;
+}
+.vx-cc-btn:hover{background:rgba(183,154,255,.28);border-color:rgba(183,154,255,.65);transform:scale(1.06)}
+.vx-cc-btn[aria-pressed="true"]{background:rgba(183,154,255,.32);border-color:#b79aff}
+
+/* Frosted cosmic metrics strip */
+.vx-cosmos-metrics{
+  position:relative;z-index:2;background:rgba(13,14,27,.72)!important;
+  border:1px solid rgba(255,255,255,.12)!important;backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);border-radius:18px!important;
+  box-shadow:0 20px 52px rgba(2,3,14,.48),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+:root[data-theme="cosmos"] .vx-cosmos-metrics .met strong{
+  background:linear-gradient(120deg,#fff 20%,#d8b4fe 75%,#f9a8d4 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* Popular tool cards cosmic glass */
+:root[data-theme="cosmos"] .vx-pc{
+  background:radial-gradient(80% 100% at 6% 0%,rgba(139,99,246,.11),transparent 60%),linear-gradient(125deg,rgba(20,21,38,.92),rgba(13,14,26,.94));
+  border:1px solid rgba(255,255,255,.11);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 26px rgba(2,3,14,.28);
+  transition:transform .24s cubic-bezier(.16,1,.3,1),border-color .22s,box-shadow .24s;
+}
+:root[data-theme="cosmos"] .vx-pc:hover{
+  transform:translateY(-4px);border-color:rgba(183,154,255,.5);
+  box-shadow:0 18px 42px rgba(2,3,14,.5),0 0 0 1px rgba(183,154,255,.22);
+}
+:root[data-theme="cosmos"] .vx-pc .vx-pi{background:rgba(183,154,255,.12);border-color:rgba(183,154,255,.28);color:#d4bfff}
+:root[data-theme="cosmos"] .vx-pc:hover .go{color:#f4a4de}
+
+/* Fullscreen artwork modal */
+.vx-cosmos-modal{
+  position:fixed;inset:0;z-index:10000;background:rgba(3,4,10,.96);
+  display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(12px);
+}
+.vx-cosmos-modal[hidden]{display:none!important}
+.vx-cosmos-modal img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 30px 100px rgba(0,0,0,.85)}
+.vx-cm-close{position:absolute;top:20px;right:20px;width:42px;height:42px;font-size:24px;line-height:1}
+
+/* New PDF tools UI */
+.vx-pdf-prog{width:100%;height:6px;border-radius:99px;background:var(--surf2);overflow:hidden;margin-top:12px}
+.vx-pdf-prog[hidden]{display:none!important}
+.vx-pdf-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b63f6,#f4a4de);transition:width .2s}
+.vx-pdf-stats h3{font-size:14px;margin-bottom:12px;color:var(--ink2)}
+.vx-ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vx-ps-card{padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--surf2);display:flex;flex-direction:column;gap:4px}
+.vx-ps-card small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.vx-ps-card strong{font-size:19px;font-family:var(--fd);color:var(--ink)}
+.vx-pdf-note{margin-top:14px;font-size:12.5px;line-height:1.55;color:var(--mut)}
+.vx-ptx-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.vx-ptx-meta[hidden]{display:none!important}
+.vx-ptx-meta b{color:var(--ink)}
+.vx-ptx-out{width:100%;margin-top:10px;border-radius:12px;padding:14px;line-height:1.6;resize:vertical;background:var(--solid);border:1px solid var(--bd2);color:var(--ink)}
+.vx-pn-preview{
+  position:relative;aspect-ratio:1/1.38;max-width:260px;margin:8px auto 0;padding:18px 20px;
+  border-radius:10px;background:#f8fafc;color:#334155;box-shadow:0 18px 40px rgba(0,0,0,.38);
+  display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.35);
+}
+.vx-pn-head,.vx-pn-foot{font:500 10px ui-sans-serif,system-ui,sans-serif;min-height:14px}
+.vx-pn-lines{display:flex;flex-direction:column;gap:10px;opacity:.22}
+.vx-pn-lines span{display:block;height:8px;border-radius:4px;background:#334155;width:100%}
+.vx-pn-lines span:nth-child(2){width:86%}
+.vx-pn-lines span:nth-child(4){width:92%}
+.vx-pn-lines span:nth-child(5){width:64%}
+
+@media(max-width:900px){
+  .vx-hero-inner{flex-direction:column;align-items:flex-start}
+  .vx-cosmos-controls{padding-bottom:0}
+  .vx-cosmos-img{object-position:72% 45%}
+  .vx-cosmos-scrim{
+    background:
+      linear-gradient(0deg,var(--bg) 0%,rgba(6,7,17,.74) 22%,rgba(6,7,17,.42) 60%,rgba(6,7,17,.72) 100%),
+      linear-gradient(90deg,rgba(6,7,17,.85) 0%,rgba(6,7,17,.58) 55%,rgba(6,7,17,.22) 100%);
+  }
+}
+@media(max-width:600px){
+  .hero.vx-cosmos-hero{padding-top:34px!important}
+  .vx-hs-kbd{display:none}
+  .vx-cosmos-trust{gap:8px 16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .vx-cosmos-img{animation:none!important}
+}
+
+/* ==========================================================================
+   Color-Coded Popular Tool Cards + Full Cosmos Tool Panel Polish (All 52)
+   ========================================================================== */
+.vx-pc{--pc-rgb:183 154 255;--pc-hex:#b79aff}
+.vx-pc[data-cat="pdf"]{--pc-rgb:251 113 133;--pc-hex:#fb7185}
+.vx-pc[data-cat="career"]{--pc-rgb:251 191 36;--pc-hex:#fbbf24}
+.vx-pc[data-cat="audio"]{--pc-rgb:167 139 250;--pc-hex:#a78bfa}
+.vx-pc[data-cat="image"]{--pc-rgb:56 189 248;--pc-hex:#38bdf8}
+.vx-pc[data-cat="biz"]{--pc-rgb:52 211 153;--pc-hex:#34d399}
+.vx-pc[data-cat="util"]{--pc-rgb:129 140 248;--pc-hex:#818cf8}
+
+.vx-pc-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.vx-pc-tag{
+  font:600 10.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;
+  color:rgb(var(--pc-rgb));
+  background:rgb(var(--pc-rgb) / .13);
+  border:1px solid rgb(var(--pc-rgb) / .3);
+}
+:root[data-theme="cosmos"] .vx-pc{
+  background:
+    radial-gradient(85% 110% at 6% 0%,rgb(var(--pc-rgb) / .13),transparent 62%),
+    linear-gradient(135deg,rgba(20,21,38,.94),rgba(12,13,25,.96));
+  border:1px solid rgb(var(--pc-rgb) / .2);
+}
+:root[data-theme="cosmos"] .vx-pc:hover{
+  transform:translateY(-4px);
+  border-color:rgb(var(--pc-rgb) / .6);
+  box-shadow:0 18px 42px rgba(2,3,14,.55),0 0 0 1px rgb(var(--pc-rgb) / .24),0 0 28px rgb(var(--pc-rgb) / .12);
+}
+:root[data-theme="cosmos"] .vx-pc .vx-pi{
+  background:rgb(var(--pc-rgb) / .14);
+  border-color:rgb(var(--pc-rgb) / .34);
+  color:rgb(var(--pc-rgb));
+}
+:root[data-theme="cosmos"] .vx-pc:hover .go{color:var(--pc-hex)}
+@media(max-width:480px){
+  .vx-pc{flex-direction:column!important;align-items:flex-start!important}
+  .vx-pc .go{display:flex!important}
+}
+
+/* Studio workspace & EVERY tool panel: rich frosted Cosmos finish (no flat gray boxes) */
+:root[data-theme="cosmos"] .studio,
+:root[data-theme="cosmos"] .studio-body{
+  background:linear-gradient(180deg,rgba(10,11,22,.96),rgba(7,8,17,.98));
+  border-color:rgba(183,154,255,.16);
+}
+:root[data-theme="cosmos"] .panel .box,
+:root[data-theme="cosmos"] .panel .spot{
+  background:
+    radial-gradient(90% 90% at 0% 0%,rgba(139,99,246,.07),transparent 58%),
+    linear-gradient(160deg,rgba(18,20,36,.92),rgba(12,13,25,.95));
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px rgba(2,3,14,.28);
+}
+:root[data-theme="cosmos"] .panel .p-head h2{
+  background:linear-gradient(110deg,#ffffff 10%,#d8b4fe 68%,#f9a8d4 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+:root[data-theme="cosmos"] .panel .drop{
+  background:
+    radial-gradient(380px 160px at 50% 0%,rgba(139,99,246,.14),transparent 72%),
+    rgba(13,15,28,.82);
+  border:1.5px dashed rgba(183,154,255,.42);
+  border-radius:18px;
+  transition:border-color .22s,transform .22s,box-shadow .22s,background .22s;
+}
+:root[data-theme="cosmos"] .panel .drop:hover,
+:root[data-theme="cosmos"] .panel .drop.over,
+:root[data-theme="cosmos"] .panel .drop.drag{
+  border-color:#b79aff;
+  background:
+    radial-gradient(380px 160px at 50% 0%,rgba(244,164,222,.16),transparent 72%),
+    rgba(22,20,44,.92);
+  box-shadow:0 0 0 4px rgba(183,154,255,.16),0 16px 38px rgba(0,0,0,.35);
+}
+:root[data-theme="cosmos"] .panel .btn:not(.sec):not(.ghost):not(.w-auto){
+  background:linear-gradient(120deg,#8b63f6,#a855f7 58%,#ec4899);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 26px rgba(139,99,246,.32),inset 0 1px 0 rgba(255,255,255,.22);
+}
+:root[data-theme="cosmos"] .panel .btn:not(.sec):not(.ghost):not(.w-auto):hover:not(:disabled){
+  filter:brightness(1.08);
+  box-shadow:0 14px 32px rgba(168,85,247,.42),0 0 0 3px rgba(183,154,255,.22);
+}
+:root[data-theme="cosmos"] .panel input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+:root[data-theme="cosmos"] .panel select,
+:root[data-theme="cosmos"] .panel textarea{
+  background:rgba(9,10,20,.88);
+  border:1px solid rgba(255,255,255,.15);
+  color:#f4f4ff;
+  border-radius:12px;
+}
+:root[data-theme="cosmos"] .panel input:focus,
+:root[data-theme="cosmos"] .panel select:focus,
+:root[data-theme="cosmos"] .panel textarea:focus{
+  border-color:#b79aff;
+  box-shadow:0 0 0 3px rgba(183,154,255,.18);
+  outline:none;
+}
+:root[data-theme="cosmos"] .panel .chip.on,
+:root[data-theme="cosmos"] .panel .pro-tab.on{
+  background:linear-gradient(120deg,rgba(139,99,246,.28),rgba(244,164,222,.2));
+  border-color:#b79aff;
+  color:#fff;
+}
+:root[data-theme="cosmos"] .panel .st.ok{color:#61e2b4}
+:root[data-theme="cosmos"] .panel .st.err{color:#ff8fa3}
+
+/* Completely re-theme the formerly flat gray PDF Editor (#t-pdfedit) into Cosmos */
+:root[data-theme="cosmos"] #t-pdfedit{
+  background:transparent!important;
+  color:var(--ink)!important;
+  border-radius:18px;
+}
+:root[data-theme="cosmos"] #t-pdfedit #px_bar{
+  background:rgba(14,16,30,.92)!important;
+  border:1px solid rgba(183,154,255,.22)!important;
+  border-radius:14px!important;
+  backdrop-filter:blur(16px);
+  box-shadow:0 12px 32px rgba(2,3,14,.42);
+  gap:8px;
+}
+:root[data-theme="cosmos"] #t-pdfedit #px_bar button,
+:root[data-theme="cosmos"] #t-pdfedit #px_bar label,
+:root[data-theme="cosmos"] #t-pdfedit #px_bar input[type=number],
+:root[data-theme="cosmos"] #t-pdfedit .pxpg button{
+  background:rgba(25,27,48,.9)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  color:#f2f2ff!important;
+  border-radius:10px!important;
+  transition:border-color .18s,background .18s,transform .15s;
+}
+:root[data-theme="cosmos"] #t-pdfedit #px_bar button:hover,
+:root[data-theme="cosmos"] #t-pdfedit #px_bar label:hover{
+  border-color:rgba(183,154,255,.6)!important;
+  background:rgba(139,99,246,.22)!important;
+}
+:root[data-theme="cosmos"] #t-pdfedit #px_bar button.on{
+  background:linear-gradient(120deg,#8b63f6,#ec4899)!important;
+  border-color:rgba(255,255,255,.28)!important;
+  color:#fff!important;
+  box-shadow:0 6px 18px rgba(139,99,246,.38);
+}
+:root[data-theme="cosmos"] #t-pdfedit #px_msg{
+  background:rgba(14,16,30,.72);
+  border:1px dashed rgba(183,154,255,.35);
+  border-radius:16px;
+  color:var(--ink2);
+  margin-top:14px;
+}
+
+/* ==========================================================================
+   Custom Clean White Arrow Cursor (No tip dot) + Glow Trail & Click Ripple
+   Desktop fine-pointer devices only
+   ========================================================================== */
+@media (pointer: fine) {
+  html.vx-has-cursor,
+  html.vx-has-cursor *,
+  html.vx-has-cursor *::before,
+  html.vx-has-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+#vxArrowCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 2147483647;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transform-origin: 2px 2px;
+  transition: opacity 0.16s ease;
+  will-change: transform;
+  filter: drop-shadow(0 0 8px rgba(183, 154, 255, 0.55)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+#vxArrowCursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+  transform-origin: 2px 2px;
+}
+#vxArrowCursor.is-visible { opacity: 1; }
+#vxArrowCursor.is-hover svg {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 12px rgba(244, 164, 222, 0.85)) drop-shadow(0 0 20px rgba(139, 99, 246, 0.65));
+}
+#vxArrowCursor.is-down svg {
+  transform: scale(0.9);
+}
+
+/* Soft trailing cosmic aura behind the arrow (no tip point) */
+#vxArrowTrail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2147483646;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  background: radial-gradient(circle, rgba(183, 154, 255, 0.32) 0%, rgba(244, 164, 222, 0.14) 48%, transparent 74%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  will-change: transform, width, height, opacity;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+#vxArrowTrail.is-visible { opacity: 1; }
+#vxArrowTrail.is-hover {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(244, 164, 222, 0.65);
+  background: radial-gradient(circle, rgba(244, 164, 222, 0.26) 0%, rgba(139, 99, 246, 0.12) 52%, transparent 76%);
+}
+
+/* Click ripple burst */
+.vx-cur-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2147483645;
+  border: 1.5px solid rgba(244, 164, 222, 0.9);
+  box-shadow: 0 0 14px rgba(183, 154, 255, 0.65);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: vxCurRipple 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes vxCurRipple {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
+}
+
+@media (pointer: coarse) {
+  #vxArrowCursor, #vxArrowTrail, .vx-cur-ripple { display: none !important; }
+}
